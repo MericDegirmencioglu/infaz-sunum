@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>İnfaz Sunum Rehberi — Kısa Süreli Hapis Cezalarının Özel İnfaz Şekilleri</title>
+<style>
+  :root{
+    --bg:#0f1117; --panel:#151925; --panel2:#1c2132; --ink:#e8ecf5; --mute:#9aa3b8;
+    --accent:#7cc1ff; --accent2:#ffd166; --ok:#8ce99a; --warn:#ffb4a2; --hot:#ff6b6b;
+    --line:#2a3048; --chip:#222a40;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+  header{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,rgba(15,17,23,.98),rgba(15,17,23,.92));backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:14px 16px 0}
+  h1{font-size:17px;margin:0 0 4px;font-weight:700;letter-spacing:.2px}
+  .sub{color:var(--mute);font-size:13px;margin-bottom:10px}
+  .tabs{display:flex;gap:8px;margin:0 -4px}
+  .tab{flex:1;padding:11px 10px;text-align:center;background:var(--panel);border:1px solid var(--line);border-bottom:none;border-radius:12px 12px 0 0;font-weight:600;color:var(--mute);cursor:pointer;user-select:none;font-size:15px}
+  .tab.active{background:var(--panel2);color:var(--ink);box-shadow:inset 0 2px 0 var(--accent)}
+  .tab small{display:block;font-weight:500;font-size:11px;color:var(--mute);margin-top:2px}
+  .tab.active small{color:var(--accent)}
+  main{padding:14px 14px 120px;max-width:760px;margin:0 auto}
+  .intro{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+  .intro b{color:var(--accent2)}
+  .pill{display:inline-block;padding:3px 9px;border-radius:999px;background:var(--chip);color:var(--ink);font-size:12px;margin-right:6px;margin-top:4px;border:1px solid var(--line)}
+  .pill.ok{background:#123124;color:var(--ok);border-color:#1e4d38}
+  .pill.warn{background:#3a2420;color:var(--warn);border-color:#5a332c}
+  .pill.hot{background:#3a1a1a;color:var(--hot);border-color:#5c2525}
+  .pill.acc{background:#0f2a43;color:var(--accent);border-color:#1e4872}
+  section.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:12px 0;overflow:hidden}
+  .h{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--panel2);cursor:pointer}
+  .h .t{font-weight:700;font-size:15.5px}
+  .h .t .n{display:inline-block;min-width:24px;text-align:center;background:var(--accent);color:#00203a;border-radius:6px;padding:2px 6px;font-size:12px;margin-right:8px;font-weight:800}
+  .h .time{color:var(--accent2);font-weight:700;font-size:13px;white-space:nowrap}
+  .body{display:none;padding:12px 14px 14px;border-top:1px solid var(--line)}
+  .card.open .body{display:block}
+  .card.open .chev{transform:rotate(90deg)}
+  .chev{color:var(--mute);transition:transform .15s ease}
+  .row{margin:10px 0}
+  .row .lab{font-size:11px;color:var(--mute);letter-spacing:.6px;text-transform:uppercase;margin-bottom:4px;font-weight:700}
+  .say{background:#0f2a43;border-left:3px solid var(--accent);padding:9px 11px;border-radius:8px;font-style:italic}
+  .key{background:#2a230f;border-left:3px solid var(--accent2);padding:9px 11px;border-radius:8px}
+  .skip{background:#261a1a;border-left:3px solid var(--hot);padding:9px 11px;border-radius:8px}
+  .save{background:#123124;border-left:3px solid var(--ok);padding:9px 11px;border-radius:8px}
+  .trans{background:#1a1a2e;border-left:3px solid #b197fc;padding:9px 11px;border-radius:8px}
+  ul{margin:4px 0 2px;padding-left:18px}
+  li{margin:3px 0}
+  .miniref{position:fixed;left:0;right:0;bottom:0;background:var(--panel2);border-top:1px solid var(--line);padding:8px 10px;z-index:15;display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .miniref .c{flex:0 0 auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:12px;white-space:nowrap}
+  .miniref .c b{color:var(--accent2)}
+  .timer{background:#0f2a43;color:var(--accent);padding:2px 8px;border-radius:6px;font-variant-numeric:tabular-nums;font-weight:700;font-size:12px}
+  .end{background:linear-gradient(135deg,#123124,#0f2a43);border:1px solid #1e4d38;border-radius:14px;padding:14px;margin-top:18px}
+  .toggle-all{float:right;font-size:12px;color:var(--accent);background:none;border:1px solid var(--line);padding:4px 9px;border-radius:8px;margin-top:2px;cursor:pointer}
+  .legend{font-size:12px;color:var(--mute);margin-top:6px}
+  .legend span{margin-right:10px}
+  .law{background:#1a1a2e;color:var(--ink);padding:1px 6px;border-radius:5px;font-size:12.5px;border:1px solid #2e2e54;font-family:"SF Mono",Menlo,monospace}
+  .big{font-size:17px;font-weight:700;color:var(--accent2)}
+  details{margin-top:8px}
+  summary{cursor:pointer;color:var(--accent);font-size:13px;padding:4px 0}
+  @media (max-width:380px){
+    h1{font-size:16px}.h .t{font-size:14.5px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Kısa Süreli Hapis Cezalarının Özel İnfaz Şekilleri</h1>
+  <div class="sub">Sunum rehberi · 15 dk toplam · <span class="law">CGİK m. 110</span></div>
+  <div class="tabs" role="tablist">
+    <div class="tab active" data-tab="meric" role="tab">Meriç<small>≈ 7 dk 30 sn</small></div>
+    <div class="tab" data-tab="enes" role="tab">Enes<small>≈ 7 dk 30 sn</small></div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============= MERİÇ ============= -->
+<div id="tab-meric" class="tab-panel">
+  <div class="intro">
+    <b>Senin kısımın:</b> Açılış → Hafta sonu infaz → Geceleri infaz → Konutta infaz'a bağlanan kısa köprü.
+    <button class="toggle-all" data-target="tab-meric">Hepsini aç/kapat</button>
+    <div class="legend">
+      <span><span class="pill acc">MUTLAKA</span>söyle</span>
+      <span><span class="pill warn">HIZLI</span>geç</span>
+      <span><span class="pill ok">KURTARICI</span>takılırsan</span>
+    </div>
+  </div>
+
+  <!-- Açılış -->
+  <section class="card open">
+    <div class="h"><div class="t"><span class="n">0</span>Açılış</div><div><span class="time">0:00 → 0:45</span> <span class="chev">▶</span></div></div>
+    <div class="body">
+      <div class="row"><div class="lab">Açılış cümlesi</div>
+        <div class="say">"Merhaba, bugün Enes'le birlikte <b>kısa süreli hapis cezalarının özel infaz şekillerini</b> anlatacağız. Konumuz <b>5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun'un 110. maddesi</b>. İlk bölümünü ben alıyorum, ardından Enes devam edecek."</div>
+      </div>
+      <div class="row"><div class="lab">Ana çerçeve — <span class="pill acc">MUTLAKA</span></div>
+        <div class="key">
+          <ul>
+            <li>Kanun özel infaz şeklini <b>ceza miktarı, yaş ve cinsiyete</b> göre öngörür.</li>
+            <li>Kısa süreli hapis cezalarının özel infaz şekilleri <b>üç tane:</b> <span class="big">1) Hafta sonu infaz · 2) Geceleri infaz · 3) Konutta infaz</span></li>
+            <li>Ben ilk ikisini, Enes konutta infazı ve ortak hükümleri anlatacak.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="row"><div class="lab">Hızlı geç</div>
+        <div class="skip">"Kanunun tarihi / kaç madde içerdiği" gibi ayrıntılara girme. <b>Sadece konu başlığı + 3 özel infaz şekli</b> net söylensin, 45 saniyeyi aşma.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hafta sonu -->
+  <section class="card">
+    <div class="h"><div class="t"><span class="n">1</span>Hafta Sonu İnfaz</div><div><span class="time">0:45 → 3:00</span> <span class="chev">▶</span></div></div>
+    <div class="body">
+      <div class="row"><div class="lab">Tanım — anahtar cümle</div>
+        <div class="say">"Hafta sonu infazda hükümlü, cezasını <b>her Cuma saat 19.00'da cezaevine girip, Pazar saat 19.00'da çıkarak</b> çeker."</div>
+      </div>
+      <div class="row"><div class="lab">Dört koşul — <span class="pill acc">MUTLAKA dördü de söylensin</span></div>
+        <div class="key">
+          <ul>
+            <li><b>Ceza miktarı:</b> <span class="big">6 ay veya daha az süreli hapis cezası</span> <span class="pill">CGİK m. 110/1</span></li>
+            <li><b>Saat:</b> Cuma 19.00 — Pazar 19.00</li>
+            <li><b>Yetkili mahkeme:</b> Kural olarak <b>hükmü veren mahkeme</b>. Hükümlü başka bir yere nakledildiyse oradaki <b>aynı derecedeki mahkeme</b>, hükümlünün veya müdafinin talebi üzerine karar verir.</li>
+            <li><b>Yaş/cinsiyet önemli değil:</b> Burada tek ölçüt süre — yaşına ya da cinsiyetine bakılmaz.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="row"><div class="lab">Vurgu</div>
+        <div class="key"><b>"6 ay veya daha az"</b> ifadesini net söyle — sınav sorusu gibi geliyor. (PDF soru 2'nin cevabı budur.)</div>
+      </div>
+      <div class="row"><div class="lab">Takılırsan kurtarıcı <span class="pill ok">KURTARICI</span></div>
+        <div class="save">"Özetle: kısa ceza, hafta sonu cezaevinde. Cuma akşam girip Pazar akşam çıkıyor." diyerek bir sonraki başlığa geçebilirsin.</div>
+      </div>
+      <div class="row"><div class="lab">Geçiş cümlesi</div>
+        <div class="trans">"Süre koşulu aynı kalmak üzere, ikinci özel infaz şekli 'geceleri infaz'."</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Geceleri -->
+  <section class="card">
+    <div class="h"><div class="t"><span class="n">2</span>Geceleri İnfaz</div><div><span class="time">3:00 → 5:15</span> <span class="chev">▶</span></div></div>
+    <div class="body">
+      <div class="row"><div class="lab">Tanım — anahtar cümle</div>
+        <div class="say">"Geceleri infazda hükümlü, cezasını <b>her akşam 19.00'da cezaevine girer, ertesi sabah 07.00'de çıkar.</b> Her gece 1 gün olarak sayılır."</div>
+      </div>
+      <div class="row"><div class="lab">Koşullar — <span class="pill acc">MUTLAKA</span></div>
+        <div class="key">
+          <ul>
+            <li><b>Ceza miktarı:</b> yine <span class="big">6 ay veya daha az süreli hapis cezası</span>.</li>
+            <li><b>Yetkili mahkeme:</b> Hafta sonu ile aynı — hükmü veren mahkeme, başka yerde aynı derecedeki mahkeme.</li>
+            <li><b>"Her gün" ibaresi:</b> Kanunun "her gün" demesi <b>haftanın bütün günlerini</b> kapsar.</li>
+            <li><b>Ayrı yerde infaz:</b> İnfaz Tüzüğü m. 52/1a-3: bu hükümlülerin cezası <b>diğer hükümlülerden ayrı bir yerde</b> infaz edilir (hafta sonu için de geçerli).</li>
+            <li><b>Sayım kuralı:</b> <b>Her gece = 1 gün.</b></li>
+          </ul>
+        </div>
+      </div>
+      <div class="row"><div class="lab">Vurgu</div>
+        <div class="key">Hafta sonu ile farkı net söyle: <b>"Orada haftada iki gün bütünü, burada her akşam 12 saat."</b></div>
+      </div>
+      <div class="row"><div class="lab">Hızlı geç</div>
+        <div class="skip">İnfaz Tüzüğü'nün madde numarasını (52/1a-3) ezbere okumaya takılma. "Tüzükte ayrı yerde infaz edileceği belirtilmiştir" yeter.</div>
+      </div>
+      <div class="row"><div class="lab">Takılırsan kurtarıcı <span class="pill ok">KURTARICI</span></div>
+        <div class="save">"Yani kısa süreli ceza, tamamen kişiyi toplumdan koparmadan, <b>her gece yatmaya cezaevi, gündüz normal hayat</b> şeklinde çektiriliyor."</div>
+      </div>
+      <div class="row"><div class="lab">Geçiş cümlesi</div>
+        <div class="trans">"Üçüncü ve kapsamlı özel infaz şekli: konutta infaz. Bu kısmı Enes anlatacak — ama ben önce genel çerçevesini vereyim."</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Konutta infaz giriş (Meriç) -->
+  <section class="card">
+    <div class="h"><div class="t"><span class="n">3</span>Konutta İnfaz — Giriş + Devir</div><div><span class="time">5:15 → 7:30</span> <span class="chev">▶</span></div></div>
+    <div class="body">
+      <div class="row"><div class="lab">Genel çerçeve — <span class="pill acc">MUTLAKA</span></div>
+        <div class="key">
+          <ul>
+            <li>CGİK m. 110 konutta infazı <b>üç ayrı kişi grubu</b> için öngörür:</li>
+            <li>① <b>Kadınlar ve 65 yaşını bitirmiş erkekler</b> → 6 ay veya daha az hapis</li>
+            <li>② <b>70 yaşını bitirmiş</b> kişiler (kadın/erkek fark etmez) → 1 yıl veya daha az</li>
+            <li>③ <b>75 yaşını bitirmiş</b> kişiler → 3 yıl veya daha az</li>
+            <li>Ortak kural: <b>infaz yeri hükümlünün konutudur</b>; kural olarak hükmü veren mahkeme karar verir.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="row"><div class="lab">Neden kısaca söylüyorum?</div>
+        <div class="skip">Bu üç grubun detayını Enes verecek — ben sadece <b>"üç grup var, yaş arttıkça ceza limiti yükseliyor"</b> mantığını oturtuyorum. Detay, örnekler ve koşullu salıverme kısmına <b>girme</b>.</div>
+      </div>
+      <div class="row"><div class="lab">Devir cümlesi</div>
+        <div class="trans">"Konutta infazın her bir grubunu, uyulmamanın sonuçlarını ve itirazı Enes detaylı anlatacak. Sözü ona bırakıyorum."</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="end">
+    <b>Meriç'in altın kuralı:</b> Saatleri (<b>19.00–19.00</b> ve <b>19.00–07.00</b>), ceza limitini (<b>6 ay veya daha az</b>) ve "hafta sonu/geceleri = yaş-cinsiyet fark etmez" ilkesini <b>atlayamazsın</b>. Gerisi çerçeve.
+  </section>
+</div>
+
+<!-- ============= ENES ============= -->
+<div id="tab-enes" class="tab-panel" style="display:none">
+  <div class="intro">
+    <b>Senin kısımın:</b> Konutta infazın 3 grubu → Koşullu salıverme → Özel infaz talebi → Uyulmamanın sonucu → İtiraz → Kapanış özeti.
+    <button class="toggle-all" data-target="tab-enes">Hepsini aç/kapat</button>
+    <div class="legend">
+      <span><span class="pill acc">MUTLAKA</span>söyle</span>
+      <span><span class="pill warn">HIZLI</span>geç</span>
+      <span><span class="pill ok">KURTARICI</span>takılırsan</span>
+    </div>
+  </div>
+
+  <!-- Açılış (Meriç'ten devir) -->
+  <section class="card open">
+    <div class="h"><div class="t"><span class="n">0</span>Devralma</div><div><span class="time">7:30 → 7:50</span> <span class="chev">▶</span></div></div>
+    <div class="body">
+      <div class="row"><div class="lab">Açılış cümlesi</div>
+        <div class="say">"Teşekkürler Meriç. Şimdi konutta infazı üç grup halinde sırayla anlatacağım, sonra da bu üç özel infaz şeklinin <b>ortak hükümlerine</b> değineceğim."</div>
+      </div>
+      <div class="row"><div class="lab">Zihin haritası</div>
+        <div class="key">3 grup (kadın+65 / 70 / 75) → koşullu salıverme farkı → talep → uyulmama → itiraz. <b>Bu sıralamayı takip et.</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Grup 1 -->
+  <section class="card">
+    <div class="h"><div class="t"><span class="n">1</span>Kadın & 65 Yaş Erkek — Konutta İnfaz</div><div><span class="time">7:50 → 9:15</span> <span class="chev">▶</span></div></div>
+    <div class="body">
+      <div class="row"><div class="lab">Anahtar cümle</div>
+        <div class="say">"CGİK m. 110/2-a: Kadınlar ve 65 yaşını bitirmiş erkekler, <b>6 ay veya daha az</b> süreli hapis cezalarını konutlarında çeker."</div>
+      </div>
+      <div class="row"><div class="lab">Koşullar — <span class="pill acc">MUTLAKA</span></div>
+        <div class="key">
+          <ul>
+            <li><b>Ceza:</b> 6 ay veya daha az hapis.</li>
+            <li><b>Kadınlar için yaş şartı yok</b> — her yaştan kadın hükümlü talep ederse yararlanabilir.</li>
+            <li><b>Erkekler için:</b> 65 yaşını <b>bitirmiş</b> olmak.</li>
+            <li><b>İnfaz yeri:</b> hükümlünün mahkemeye beyan ettiği yerleşim yeri (İnfaz Tüzüğü m. 52/2).</li>
+            <li>Yetkili mahkeme: hükmü veren, başka yerde aynı dereceli mahkeme.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="row"><div class="lab">Vurgu</div>
+        <div class="key"><b>"Kadınlarda yaş şartı yok"</b> — bu sınavlık/sorulacak bir ayrıntı. Üstüne bas.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Grup 2 -->
+  <section class="card">
+    <div class="h"><div class="t"><span class="n">2</span>70 Yaşını Bitirenler — Konutta İnfaz</div><div><span class="time">9:15 → 10:15</span> <span class="chev">▶</span></div></div>
+    <div class="body">
+      <div class="row"><div class="lab">Anahtar cümle</div>
+        <div class="say">"CGİK m. 110/2-b: 70 yaşını bitirmiş hükümlüler <b>1 yıl veya daha az</b> süreli hapis cezalarını konutlarında çeker."</div>
+      </div>
+      <div class="row"><div class="lab">Koşullar — <span class="pill acc">MUTLAKA</span></div>
+        <div class="key">
+          <ul>
+            <li><b>Ceza limiti yükseldi:</b> 6 ay değil, <span class="big">1 yıl</span> veya daha az.</li>
+            <li><b>Cinsiyet farkı yok:</b> kadın/erkek eşit.</li>
+            <li>Yetkili mahkeme ve infaz yeri (konut) önceki ile aynı.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="row"><div class="lab">Vurgu</div>
+        <div class="key">Kıyas yap: <b>"Yaş 65 → 70'e çıktı, ceza limiti 6 aydan 1 yıla çıktı."</b> Mantıksal olarak akılda kalır.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Grup 3 -->
+  <section class="card">
+    <div class="h"><div class="t"><span class="n">3</span>75 Yaşını Bitirenler — Konutta İnfaz</div><div><span class="time">10:15 → 11:30</span> <span class="chev">▶</span></div></div>
+    <div class="body">
+      <div class="row"><div class="lab">Anahtar cümle</div>
+        <div class="say">"75 yaşını bitirmiş hükümlüler, <b>3 yıl veya daha az</b> süreli hapis cezalarını konutlarında çeker."</div>
+      </div>
+      <div class="row"><div class="lab">Koşullar — <span class="pill acc">MUTLAKA</span></div>
+        <div class="key">
+          <ul>
+            <li><b>Ceza limiti en yüksek grup:</b> 3 yıl veya daha az.</li>
+            <li>Yine yetkili mahkeme aynı kural.</li>
+            <li><b>Konut değişikliği:</b> Talep üzerine, Cumhuriyet savcısının talebiyle mahkeme konutun değiştirilmesine karar verebilir. <b>Ama</b> 6 aya kadar olan hapis cezasının konutta infazında <b>konut değiştirilmez</b> (İnfaz Tüzüğü m. 52/2b-d).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="row"><div class="lab">Akılda kalıcı üçlü — <span class="pill acc">MUTLAKA</span></div>
+        <div class="key big">Kadın/65 → 6 ay · 70 → 1 yıl · 75 → 3 yıl</div>
+      </div>
+      <div class="row"><div class="lab">Takılırsan kurtarıcı <span class="pill ok">KURTARICI</span></div>
+        <div class="save">"Yaş arttıkça yasa daha fazla ceza için konutta infaza izin veriyor" diye özetleyip ortak hükümlere geç.</div>
+      </div>
+      <div class="row"><div class="lab">Geçiş cümlesi</div>
+        <div class="trans">"Bu üç özel infaz şeklinin <b>ortak hükümleri</b> var — en önemlisi koşullu salıverme."</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Koşullu salıverme -->
+  <section class="card">
+    <div class="h"><div class="t"><span class="n">4</span>Koşullu Salıverme Durumu <span class="pill hot">KRİTİK</span></div><div><span class="time">11:30 → 12:30</span> <span class="chev">▶</span></div></div>
+    <div class="body">
+      <div class="row"><div class="lab">Altın kural — <span class="pill acc">MUTLAKA</span></div>
+        <div class="key">
+          <ul>
+            <li><b>Koşullu salıverme hükümleri UYGULANMAZ:</b> hafta sonu infaz, geceleri infaz, kadın ve 65 yaşını bitirenler için konutta infaz.</li>
+            <li><b>Koşullu salıverme hükümleri UYGULANIR:</b> sadece <b>75 yaşını bitirmiş</b> olup 3 yıla kadar cezası konutta çektirilecek hükümlüler (CGİK m. 110/5 istisnası — m. 110/3'teki grup).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="row"><div class="lab">Vurgu</div>
+        <div class="key">Sunumda bu slayda <b>en fazla vurgu yapılacak</b> yer burası. Yavaşla, iki kez söyle: <b>"Sadece 75 yaş grubunda koşullu salıverme var."</b></div>
+      </div>
+      <div class="row"><div class="lab">Neden önemli</div>
+        <div class="skip">Hoca sınav sorusu olarak bunu çok sorar — "hangi özel infaz türlerinde koşullu salıverme uygulanır?" klasik bir soru.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Talep -->
+  <section class="card">
+    <div class="h"><div class="t"><span class="n">5</span>Özel İnfaz Usulüne İlişkin Talep</div><div><span class="time">12:30 → 13:00</span> <span class="chev">▶</span></div></div>
+    <div class="body">
+      <div class="row"><div class="lab">Tek cümle — <span class="pill acc">MUTLAKA</span></div>
+        <div class="say">"Mahkeme <b>re'sen</b> özel infaz kararı veremez. Ancak hükümlünün veya müdafinin <b>talebi üzerine</b> karar verebilir."</div>
+      </div>
+      <div class="row"><div class="lab">Hızlı geç</div>
+        <div class="skip">Uzun örnekler verme — bu başlık <b>30 saniye</b> sürmeli.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Uyulmama -->
+  <section class="card">
+    <div class="h"><div class="t"><span class="n">6</span>İnfazın Gereklerine Uyulmaması</div><div><span class="time">13:00 → 14:00</span> <span class="chev">▶</span></div></div>
+    <div class="body">
+      <div class="row"><div class="lab">Anahtar cümle — <span class="pill acc">MUTLAKA</span></div>
+        <div class="say">"CGİK m. 110/6: Hükümlü <b>geçerli bir mazereti olmaksızın</b> infazın gereklerine uymazsa, <b>ceza baştan itibaren ceza infaz kurumunda</b> çektirilir."</div>
+      </div>
+      <div class="row"><div class="lab">Somut örnek</div>
+        <div class="key">"Mesela konutta infazı süresince evinde bulunmayan hükümlü doğrudan cezaevine alınır ve <b>cezası baştan başlar</b> — o ana kadar çekilen süre dikkate alınmaz."</div>
+      </div>
+      <div class="row"><div class="lab">Vurgu</div>
+        <div class="key"><b>"Baştan itibaren"</b> ifadesine bas — ağır bir sonuç olduğu için akılda kalır.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- İtiraz -->
+  <section class="card">
+    <div class="h"><div class="t"><span class="n">7</span>Verilen Kararlara İtiraz</div><div><span class="time">14:00 → 14:40</span> <span class="chev">▶</span></div></div>
+    <div class="body">
+      <div class="row"><div class="lab">Tek cümle — <span class="pill acc">MUTLAKA</span></div>
+        <div class="say">"Özel infaz rejimine ilişkin kararlara <b>5271 sayılı CMK'nın itiraz hükümleri</b> çerçevesinde itiraz edilebilir. <b>İtiraz üzerine verilen karar kesindir.</b>"</div>
+      </div>
+      <div class="row"><div class="lab">Hızlı geç</div>
+        <div class="skip">CMK madde numarası vs. girme (267–271). Sadece "CMK'daki itiraz usulü uygulanır, itiraz üzerine verilen karar kesin" yeter.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kapanış -->
+  <section class="card">
+    <div class="h"><div class="t"><span class="n">8</span>Kapanış Özeti</div><div><span class="time">14:40 → 15:00</span> <span class="chev">▶</span></div></div>
+    <div class="body">
+      <div class="row"><div class="lab">Kapanış cümlesi — ezberle</div>
+        <div class="say">"Özetle: CGİK m. 110 kısa süreli hapis cezaları için üç özel infaz şekli öngörür — hafta sonu, geceleri ve konutta infaz. Konutta infaz üç yaş grubuna göre ayrılır; yaş arttıkça ceza limiti yükselir. Bu usuller ancak <b>talep üzerine</b> uygulanır; <b>sadece 75 yaş grubunda</b> koşullu salıverme hükümleri geçerlidir. Dinlediğiniz için teşekkür ederiz."</div>
+      </div>
+      <div class="row"><div class="lab">Sorular için</div>
+        <div class="trans">"Soru varsa ikimiz de cevaplayabiliriz."</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="end">
+    <b>Enes'in altın kuralı:</b> <b>Kadın/65 → 6 ay · 70 → 1 yıl · 75 → 3 yıl</b> üçlemesini ezberle, <b>koşullu salıvermenin sadece 75 yaş grubunda</b> uygulandığını iki kez söyle, uyulmama sonucunda <b>cezanın baştan itibaren infaz edileceğini</b> atlama. Bu üçü giderse notun bitmiş demektir.
+  </section>
+</div>
+
+</main>
+
+<!-- Mini referans şerit (her zaman görünür) -->
+<div class="miniref" id="miniref">
+  <div class="c"><b>Hafta sonu:</b> Cuma 19 → Paz 19 · ≤ 6 ay</div>
+  <div class="c"><b>Geceleri:</b> 19.00 → 07.00 · ≤ 6 ay · her gece = 1 gün</div>
+  <div class="c"><b>Konut 1:</b> Kadın & 65+ erkek · ≤ 6 ay</div>
+  <div class="c"><b>Konut 2:</b> 70+ · ≤ 1 yıl</div>
+  <div class="c"><b>Konut 3:</b> 75+ · ≤ 3 yıl</div>
+  <div class="c"><b>Koş. salıverme:</b> sadece 75+/3 yıl</div>
+  <div class="c"><b>Talep zorunlu</b> — re'sen yok</div>
+  <div class="c"><b>Uymama:</b> baştan infaz</div>
+  <div class="c"><b>İtiraz:</b> CMK · üzerine verilen karar kesin</div>
+</div>
+
+<script>
+  // Tab switching
+  document.querySelectorAll('.tab').forEach(t=>{
+    t.addEventListener('click',()=>{
+      document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+      t.classList.add('active');
+      const id = t.dataset.tab;
+      document.querySelectorAll('.tab-panel').forEach(p=>p.style.display='none');
+      document.getElementById('tab-'+id).style.display='block';
+      window.scrollTo({top:0,behavior:'instant'});
+      localStorage.setItem('infazTab',id);
+    });
+  });
+  // Restore last tab
+  const last = localStorage.getItem('infazTab');
+  if(last){ const b=document.querySelector('.tab[data-tab="'+last+'"]'); if(b) b.click(); }
+
+  // Card expand/collapse
+  document.querySelectorAll('.card .h').forEach(h=>{
+    h.addEventListener('click',()=>h.parentElement.classList.toggle('open'));
+  });
+
+  // Toggle all
+  document.querySelectorAll('.toggle-all').forEach(btn=>{
+    btn.addEventListener('click',(e)=>{
+      e.stopPropagation();
+      const panel = document.getElementById(btn.dataset.target);
+      const cards = panel.querySelectorAll('.card');
+      const anyClosed = [...cards].some(c=>!c.classList.contains('open'));
+      cards.forEach(c=>{ if(anyClosed) c.classList.add('open'); else c.classList.remove('open'); });
+    });
+  });
+</script>
+
+</body>
+</html>
